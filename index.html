@@ -1,0 +1,658 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2299.77">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="sv"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Sixtens Matchdagbok | FC Barcelona Edition&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Tailwind CSS CDN --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- FontAwesome för ikoner --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Google Fonts (Montserrat) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tailwind.config = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>theme: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>extend: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>colors: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>barca: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>blue: '#004D98',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>darkBlue: '#040d21',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>cardBlue: '#0b1b3d',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>maroon: '#A50044',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>gold: '#EDBB00',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>goldHover: '#d4a700',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>lightBg: '#0f244c'</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>fontFamily: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>sans: ['Montserrat', 'sans-serif'],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #040d21;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-image:<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>radial-gradient(circle at 10% 20%, rgba(165, 0, 68, 0.15) 0%, transparent 40%),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>radial-gradient(circle at 90% 80%, rgba(0, 77, 152, 0.2) 0%, transparent 40%);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-attachment: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.barca-stripes-bg {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: repeating-linear-gradient(</p>
+<p class="p1"><span class="Apple-converted-space">                </span>45deg,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>rgba(0, 77, 152, 0.1),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>rgba(0, 77, 152, 0.1) 20px,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>rgba(165, 0, 68, 0.1) 20px,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>rgba(165, 0, 68, 0.1) 40px</p>
+<p class="p1"><span class="Apple-converted-space">            </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.ball-rating-btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.15s ease, opacity 0.15s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.ball-rating-btn:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: scale(1.25) rotate(12deg);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-track {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #040d21;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-thumb {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #004D98;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="min-h-screen flex flex-col font-sans antialiased pb-12"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Header / Navbar --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header class="bg-barca-darkBlue border-b-4 border-barca-gold shadow-2xl relative overflow-hidden sticky top-0 z-30"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute inset-0 barca-stripes-bg opacity-30 pointer-events-none"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between relative z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center space-x-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="w-12 h-14 bg-gradient-to-b from-barca-blue to-barca-maroon border-2 border-barca-gold rounded-b-2xl shadow-lg flex flex-col items-center justify-center p-1 relative overflow-hidden group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-barca-gold text-xs font-black tracking-tighter uppercase mb-0.5"&gt;FC&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-futbol text-barca-gold text-lg transform group-hover:rotate-180 transition-transform duration-700"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-full h-1 bg-barca-gold mt-1"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h1 class="text-xl md:text-3xl font-black italic tracking-wide uppercase bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-200 to-barca-gold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Sixtens Matchdagbok</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center space-x-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-barca-gold tracking-widest uppercase font-semibold"&gt;Més que un jugador&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Synk-status för Notion --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span id="sync-status" class="hidden text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 px-2 py-0.5 rounded-full font-bold flex items-center space-x-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span&gt;Notion Back Office Kopplad&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center space-x-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Inställningar / Notion Knapp --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="openSettingsModal()" title="Koppla till Notion Back Office" class="bg-barca-cardBlue hover:bg-barca-lightBg text-gray-300 hover:text-barca-gold p-2.5 rounded-xl border border-barca-blue/40 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-gear text-lg"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Registrera Match Knapp --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="openMatchModal()" class="bg-gradient-to-r from-barca-gold to-yellow-500 hover:from-yellow-400 hover:to-barca-gold text-barca-darkBlue font-extrabold px-3 py-2.5 sm:px-4 rounded-xl shadow-lg flex items-center space-x-2 transition transform active:scale-95 text-sm md:text-base"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-plus text-lg"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="hidden sm:inline"&gt;Registrera Match&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="sm:hidden"&gt;Ny&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Huvudinnehåll --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main class="max-w-5xl mx-auto px-4 pt-6 flex-grow w-full"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Statistiköversikt --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section class="grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-4 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-barca-cardBlue border border-barca-blue/40 rounded-2xl p-4 shadow-lg relative overflow-hidden group hover:border-barca-gold transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-gray-400 text-xs font-bold uppercase tracking-wider mb-1"&gt;Matcher&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="stat-matches" class="text-3xl md:text-4xl font-black text-white"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="stat-record" class="text-xs text-barca-gold font-semibold mt-1"&gt;0V - 0O - 0F&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-barca-cardBlue border border-barca-blue/40 rounded-2xl p-4 shadow-lg relative overflow-hidden group hover:border-barca-gold transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-gray-400 text-xs font-bold uppercase tracking-wider mb-1"&gt;Mål&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="stat-goals" class="text-3xl md:text-4xl font-black text-white"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="stat-goals-avg" class="text-xs text-emerald-400 font-semibold mt-1"&gt;0 mål / match&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-barca-cardBlue border border-barca-blue/40 rounded-2xl p-4 shadow-lg relative overflow-hidden group hover:border-barca-gold transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-gray-400 text-xs font-bold uppercase tracking-wider mb-1"&gt;Assist&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="stat-assists" class="text-3xl md:text-4xl font-black text-white"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="stat-points" class="text-xs text-barca-gold font-semibold mt-1"&gt;0 Poäng totalt&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-barca-cardBlue border border-barca-blue/40 rounded-2xl p-4 shadow-lg relative overflow-hidden group hover:border-barca-gold transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-gray-400 text-xs font-bold uppercase tracking-wider mb-1"&gt;Snitt Inställning&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-baseline space-x-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span id="stat-attitude-avg" class="text-3xl md:text-4xl font-black text-white"&gt;0.0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-barca-gold text-sm font-bold"&gt;/ 5&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="stat-attitude-stars" class="text-xs text-barca-gold mt-1"&gt;⚽ ⚽ ⚽ ⚽ ⚽&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Sök &amp; Filter --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-xl md:text-2xl font-extrabold uppercase tracking-wide flex items-center space-x-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="w-2 h-6 bg-barca-maroon rounded-full inline-block"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span&gt;Spelade Matcher&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/h2&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex w-full sm:w-auto items-center space-x-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="relative flex-grow sm:flex-grow-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="search-input" oninput="renderMatches()" placeholder="Sök lag..." class="w-full sm:w-48 bg-barca-cardBlue border border-barca-blue/40 rounded-xl pl-9 pr-3 py-2 text-sm text-white focus:outline-none focus:border-barca-gold transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;select id="filter-result" onchange="renderMatches()" class="bg-barca-cardBlue border border-barca-blue/40 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-barca-gold transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="all"&gt;Alla resultat&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="win"&gt;Vinst&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="draw"&gt;Oavgjort&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="loss"&gt;Förlust&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Matchlista --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="matches-container" class="space-y-4"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Tomt läge --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="empty-state" class="hidden text-center py-16 px-4 bg-barca-cardBlue/50 border border-dashed border-barca-blue/40 rounded-3xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="w-20 h-20 mx-auto mb-4 bg-barca-blue/20 rounded-full flex items-center justify-center text-barca-gold text-3xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;i class="fa-solid fa-shield-halved"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 class="text-xl font-bold mb-2"&gt;Inga matcher registrerade än!&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-gray-400 text-sm max-w-md mx-auto mb-6"&gt;Klicka på knappen nedan för att lägga till Sixtens första fotbollsmatch.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="openMatchModal()" class="bg-barca-gold text-barca-darkBlue font-bold px-6 py-3 rounded-xl shadow-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;i class="fa-solid fa-plus mr-2"&gt;&lt;/i&gt;Registrera Första Matchen</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Modal: Registrera / Redigera Match --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="match-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-barca-cardBlue border-2 border-barca-blue w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden transform scale-95 transition-transform duration-200 max-h-[90vh] flex flex-col" id="modal-content"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-gradient-to-r from-barca-blue to-barca-maroon p-5 border-b border-barca-gold/30 flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center space-x-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-futbol text-barca-gold text-xl"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 id="modal-title" class="text-xl font-black uppercase tracking-wide text-white"&gt;Registrera Match&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="closeMatchModal()" class="text-gray-300 hover:text-white w-8 h-8 rounded-full bg-black/20 flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-xmark text-lg"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;form id="match-form" onsubmit="saveMatch(event)" class="p-5 space-y-4 overflow-y-auto flex-grow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="hidden" id="match-id" value=""&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-xs font-bold uppercase tracking-wider text-barca-gold mb-1"&gt;Motståndarlag *&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="input-opponent" required placeholder="t.ex. AIK, Hammarby..." class="w-full bg-barca-darkBlue border border-barca-blue/60 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-barca-gold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="grid grid-cols-2 gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-bold uppercase tracking-wider text-barca-gold mb-1"&gt;Datum *&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="date" id="input-date" required class="w-full bg-barca-darkBlue border border-barca-blue/60 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-barca-gold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-bold uppercase tracking-wider text-barca-gold mb-1"&gt;Spelats *&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;select id="input-venue" class="w-full bg-barca-darkBlue border border-barca-blue/60 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-barca-gold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="Hemma"&gt;Hemma 🏠&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="Borta"&gt;Borta ✈️&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-xs font-bold uppercase tracking-wider text-barca-gold mb-1"&gt;Matchresultat *&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center space-x-3 bg-barca-darkBlue p-3 rounded-xl border border-barca-blue/60"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex-1 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-xs text-gray-400 block mb-1"&gt;Sixtens Lag&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="number" id="input-team-goals" min="0" value="0" required class="w-full text-center text-xl font-bold bg-barca-cardBlue border border-barca-blue rounded-lg py-1 text-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-2xl font-black text-barca-gold"&gt;-&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex-1 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-xs text-gray-400 block mb-1"&gt;Motståndare&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="number" id="input-opponent-goals" min="0" value="0" required class="w-full text-center text-xl font-bold bg-barca-cardBlue border border-barca-blue rounded-lg py-1 text-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="grid grid-cols-2 gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-barca-darkBlue p-3 rounded-xl border border-barca-blue/60 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-bold uppercase tracking-wider text-barca-gold mb-1"&gt;Sixtens Mål ⚽&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="number" id="input-my-goals" min="0" value="0" required class="w-full text-center text-xl font-bold bg-barca-cardBlue border border-barca-blue rounded-lg py-1 text-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-barca-darkBlue p-3 rounded-xl border border-barca-blue/60 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-bold uppercase tracking-wider text-barca-gold mb-1"&gt;Sixtens Assist 👟&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="number" id="input-my-assists" min="0" value="0" required class="w-full text-center text-xl font-bold bg-barca-cardBlue border border-barca-blue rounded-lg py-1 text-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-barca-darkBlue p-4 rounded-xl border border-barca-blue/60 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-xs font-bold uppercase tracking-wider text-barca-gold mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Sixtens Inställning &amp; Kämpaglöd (1-5) *</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex justify-center space-x-2 text-2xl" id="attitude-rating-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button type="button" onclick="setRating(1)" class="ball-rating-btn"&gt;⚽&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button type="button" onclick="setRating(2)" class="ball-rating-btn"&gt;⚽&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button type="button" onclick="setRating(3)" class="ball-rating-btn"&gt;⚽&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button type="button" onclick="setRating(4)" class="ball-rating-btn"&gt;⚽&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button type="button" onclick="setRating(5)" class="ball-rating-btn"&gt;⚽&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="hidden" id="input-attitude" value="5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="rating-text" class="text-xs text-gray-300 font-semibold mt-2"&gt;5/5 - Grym inställning! Superkämpe! 💪&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-xs font-bold uppercase tracking-wider text-barca-gold mb-1"&gt;Sixtens Egna Tankar &amp; Minnen 📝&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;textarea id="input-notes" rows="3" placeholder="Hur kändes matchen?" class="w-full bg-barca-darkBlue border border-barca-blue/60 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-barca-gold"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="pt-2 flex space-x-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button type="button" onclick="closeMatchModal()" class="w-1/3 bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 rounded-xl"&gt;Avbryt&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button type="submit" id="save-btn" class="w-2/3 bg-gradient-to-r from-barca-gold to-yellow-500 hover:from-yellow-400 hover:to-barca-gold text-barca-darkBlue font-extrabold py-3 rounded-xl shadow-lg"&gt;Spara Match&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Modal: Notion Back Office Inställningar --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="settings-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-barca-cardBlue border-2 border-barca-gold w-full max-w-md rounded-3xl shadow-2xl p-6 relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="closeSettingsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white w-8 h-8 rounded-full bg-black/30 flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;i class="fa-solid fa-xmark"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 class="text-xl font-black text-white uppercase mb-2 flex items-center space-x-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;i class="fa-solid fa-cloud-arrow-up text-barca-gold"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span&gt;Notion Integration&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-xs text-gray-300 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Koppla appen till ditt &lt;strong&gt;Notion Business&lt;/strong&gt; konto (via Make.com Webhook eller API-brygga) så att alla matcher Sixten sparar synkas direkt till din Notion-databas.</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-xs font-bold uppercase tracking-wider text-barca-gold mb-1"&gt;Webhook URL / API Endpoint&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="url" id="input-webhook-url" placeholder="https://hook.make.com/..." class="w-full bg-barca-darkBlue border border-barca-blue/60 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-barca-gold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex space-x-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="saveSettings()" class="flex-1 bg-barca-gold text-barca-darkBlue font-bold py-2.5 rounded-xl text-sm"&gt;Spara Koppling&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="clearSettings()" class="bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold px-3 py-2.5 rounded-xl text-sm"&gt;Koppla Från&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const STORAGE_KEY = 'sixten_football_matches';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const NOTION_WEBHOOK_KEY = 'sixten_notion_webhook_url';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let matches = [];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentRating = 5;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let webhookUrl = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const RATING_TEXTS = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>1: "1/5 - Kändes tufft idag, nya tag nästa gång! 🔄",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>2: "2/5 - Kämpade på men hade lite svårt att finna energin. 👍",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>3: "3/5 - Bra inställning och schysst insats! ⚽",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>4: "4/5 - Riktigt bra kämpat och härlig energi! 🔥",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>5: "5/5 - Grym inställning! Superkämpe! 💪🏆"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function escapeHtml(str) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!str) return '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return str.replace(/&amp;/g, "&amp;amp;").replace(/&lt;/g, "&amp;lt;").replace(/&gt;/g, "&amp;gt;").replace(/"/g, "&amp;quot;").replace(/'/g, "&amp;#039;");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>webhookUrl = localStorage.getItem(NOTION_WEBHOOK_KEY) || '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateSyncBadge();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>loadLocalMatches();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('input-date').valueAsDate = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setRating(5);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateSyncBadge() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const badge = document.getElementById('sync-status');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (webhookUrl) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>badge.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>badge.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function loadLocalMatches() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const stored = localStorage.getItem(STORAGE_KEY);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (stored) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>try { matches = JSON.parse(stored); } catch (e) { matches = []; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateStats();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderMatches();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function saveToStorage(latestMatch = null) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>localStorage.setItem(STORAGE_KEY, JSON.stringify(matches));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (webhookUrl &amp;&amp; latestMatch) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>sendToNotion(latestMatch);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function sendToNotion(match) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!webhookUrl) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>await fetch(webhookUrl, {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>method: 'POST',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>headers: { 'Content-Type': 'application/json' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>body: JSON.stringify({</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>id: match.id,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>opponent: match.opponent,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>date: match.date,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>venue: match.venue,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>result: `${match.teamGoals} - ${match.opponentGoals}`,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>teamGoals: match.teamGoals,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>opponentGoals: match.opponentGoals,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>myGoals: match.myGoals,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>myAssists: match.myAssists,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>attitude: match.attitude,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>notes: match.notes</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>})</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>console.log("Matchen synkades till Notion!");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>console.error("Fel vid synkning till Notion:", err);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateStats() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalMatches = matches.length;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (totalMatches === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('stat-matches').textContent = '0';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('stat-record').textContent = '0V - 0O - 0F';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('stat-goals').textContent = '0';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('stat-goals-avg').textContent = '0 mål / match';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('stat-assists').textContent = '0';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('stat-points').textContent = '0 Poäng totalt';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('stat-attitude-avg').textContent = '0.0';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('stat-attitude-stars').textContent = '⚽ ⚽ ⚽ ⚽ ⚽';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let wins = 0, draws = 0, losses = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let totalGoals = 0, totalAssists = 0, totalAttitude = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>matches.forEach(m =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const tg = Number(m.teamGoals), og = Number(m.opponentGoals);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (tg &gt; og) wins++;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>else if (tg === og) draws++;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>else losses++;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>totalGoals += Number(m.myGoals || 0);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>totalAssists += Number(m.myAssists || 0);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>totalAttitude += Number(m.attitude || 5);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('stat-matches').textContent = totalMatches;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('stat-record').textContent = `${wins}V - ${draws}O - ${losses}F`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('stat-goals').textContent = totalGoals;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('stat-goals-avg').textContent = `${(totalGoals / totalMatches).toFixed(1)} mål / match`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('stat-assists').textContent = totalAssists;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('stat-points').textContent = `${totalGoals + totalAssists} Poäng (G+A)`;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const attitudeAvg = (totalAttitude / totalMatches).toFixed(1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('stat-attitude-avg').textContent = attitudeAvg;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const roundedRating = Math.round(parseFloat(attitudeAvg));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let ballsStr = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let i = 0; i &lt; 5; i++) ballsStr += i &lt; roundedRating ? '⚽ ' : '⚪ ';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('stat-attitude-stars').textContent = ballsStr.trim();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderMatches() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const container = document.getElementById('matches-container');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const emptyState = document.getElementById('empty-state');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const searchVal = document.getElementById('search-input').value.toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const filterRes = document.getElementById('filter-result').value;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const filtered = matches.filter(m =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const matchesSearch = m.opponent.toLowerCase().includes(searchVal) || (m.notes &amp;&amp; m.notes.toLowerCase().includes(searchVal));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let matchesResult = true;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const tg = Number(m.teamGoals), og = Number(m.opponentGoals);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (filterRes === 'win') matchesResult = tg &gt; og;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>else if (filterRes === 'draw') matchesResult = tg === og;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>else if (filterRes === 'loss') matchesResult = tg &lt; og;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return matchesSearch &amp;&amp; matchesResult;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>filtered.sort((a, b) =&gt; new Date(b.date) - new Date(a.date));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (filtered.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>container.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>emptyState.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>emptyState.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.innerHTML = filtered.map(m =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const tg = Number(m.teamGoals), og = Number(m.opponentGoals);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let resultBadge = '', resultBg = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (tg &gt; og) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>resultBadge = '&lt;span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-xs font-bold px-2.5 py-1 rounded-lg"&gt;VINST 🏆&lt;/span&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>resultBg = 'border-l-4 border-l-emerald-500';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else if (tg === og) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>resultBadge = '&lt;span class="bg-amber-500/20 text-amber-400 border border-amber-500/40 text-xs font-bold px-2.5 py-1 rounded-lg"&gt;OAVGJORT 🤝&lt;/span&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>resultBg = 'border-l-4 border-l-amber-500';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>resultBadge = '&lt;span class="bg-rose-500/20 text-rose-400 border border-rose-500/40 text-xs font-bold px-2.5 py-1 rounded-lg"&gt;FÖRLUST 💔&lt;/span&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>resultBg = 'border-l-4 border-l-rose-500';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>let ratingBalls = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>for (let i = 1; i &lt;= 5; i++) ratingBalls += i &lt;= m.attitude ? '⚽' : '&lt;span class="opacity-30"&gt;⚽&lt;/span&gt;';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-barca-cardBlue border border-barca-blue/40 rounded-2xl p-4 md:p-5 shadow-lg ${resultBg} hover:border-barca-gold transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex items-center space-x-2 mb-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-xs text-barca-gold font-bold uppercase tracking-wider"&gt;${m.date}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-gray-500"&gt;•&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-xs text-gray-300 font-medium"&gt;${m.venue || 'Hemma'}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>${resultBadge}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h3 class="text-lg md:text-xl font-black text-white"&gt;mot ${escapeHtml(m.opponent)}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="bg-barca-darkBlue px-4 py-2 rounded-xl border border-barca-blue/60 self-start sm:self-auto flex items-center space-x-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-xs text-gray-400 uppercase font-bold"&gt;Slutresultat&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-xl md:text-2xl font-black text-barca-gold"&gt;${m.teamGoals} - ${m.opponentGoals}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="grid grid-cols-3 gap-2 my-3 bg-barca-darkBlue/60 p-3 rounded-xl border border-barca-blue/30"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-[10px] text-gray-400 uppercase font-bold block"&gt;Sixtens Mål&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-lg font-black text-white"&gt;${m.myGoals || 0} ⚽&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="text-center border-x border-barca-blue/30"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-[10px] text-gray-400 uppercase font-bold block"&gt;Sixtens Assist&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-lg font-black text-white"&gt;${m.myAssists || 0} 👟&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-[10px] text-gray-400 uppercase font-bold block"&gt;Inställning&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-sm font-bold text-barca-gold"&gt;${ratingBalls}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>${m.notes ? `&lt;div class="text-xs text-gray-300 bg-barca-lightBg/50 p-3 rounded-xl border border-barca-blue/20 italic mb-3"&gt;"${escapeHtml(m.notes)}"&lt;/div&gt;` : ''}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex justify-end space-x-2 pt-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="editMatch('${m.id}')" class="text-xs text-gray-300 hover:text-barca-gold bg-barca-darkBlue px-3 py-1.5 rounded-lg border border-barca-blue/40"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i class="fa-solid fa-pen mr-1"&gt;&lt;/i&gt;Redigera</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="deleteMatch('${m.id}')" class="text-xs text-rose-400 hover:text-rose-300 bg-barca-darkBlue px-3 py-1.5 rounded-lg border border-rose-500/20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i class="fa-solid fa-trash mr-1"&gt;&lt;/i&gt;Ta bort</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}).join('');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function setRating(rating) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentRating = rating;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('input-attitude').value = rating;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const buttons = document.querySelectorAll('#attitude-rating-container button');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>buttons.forEach((btn, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.style.opacity = index &lt; rating ? '1' : '0.25';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('rating-text').textContent = RATING_TEXTS[rating] || '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function openMatchModal(isEdit = false) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const modal = document.getElementById('match-modal');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const content = document.getElementById('modal-content');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!isEdit) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('match-form').reset();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('match-id').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('modal-title').textContent = 'Registrera Match';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('input-date').valueAsDate = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setRating(5);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modal.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>modal.classList.remove('opacity-0');<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>content.classList.remove('scale-95');<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>content.classList.add('scale-100');<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, 10);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function closeMatchModal() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const modal = document.getElementById('match-modal');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const content = document.getElementById('modal-content');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modal.classList.add('opacity-0');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>content.classList.remove('scale-100');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>content.classList.add('scale-95');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; { modal.classList.add('hidden'); }, 200);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function saveMatch(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const id = document.getElementById('match-id').value || Date.now().toString();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const opponent = document.getElementById('input-opponent').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const date = document.getElementById('input-date').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const venue = document.getElementById('input-venue').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const teamGoals = Number(document.getElementById('input-team-goals').value);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const opponentGoals = Number(document.getElementById('input-opponent-goals').value);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const myGoals = Number(document.getElementById('input-my-goals').value);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const myAssists = Number(document.getElementById('input-my-assists').value);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const attitude = Number(document.getElementById('input-attitude').value);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const notes = document.getElementById('input-notes').value.trim();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const matchData = { id, opponent, date, venue, teamGoals, opponentGoals, myGoals, myAssists, attitude, notes };</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const existingIndex = matches.findIndex(m =&gt; m.id === id);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (existingIndex &gt; -1) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>matches[existingIndex] = matchData;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>matches.push(matchData);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>saveToStorage(matchData);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateStats();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderMatches();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>closeMatchModal();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function editMatch(id) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const match = matches.find(m =&gt; m.id === id);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!match) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('match-id').value = match.id;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('input-opponent').value = match.opponent;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('input-date').value = match.date;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('input-venue').value = match.venue || 'Hemma';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('input-team-goals').value = match.teamGoals;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('input-opponent-goals').value = match.opponentGoals;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('input-my-goals').value = match.myGoals;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('input-my-assists').value = match.myAssists;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('input-notes').value = match.notes || '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setRating(match.attitude || 5);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('modal-title').textContent = 'Redigera Match';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>openMatchModal(true);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function deleteMatch(id) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (confirm('Är du säker på att du vill ta bort den här matchen?')) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>matches = matches.filter(m =&gt; m.id !== id);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>saveToStorage();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>updateStats();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderMatches();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function openSettingsModal() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const modal = document.getElementById('settings-modal');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('input-webhook-url').value = webhookUrl;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modal.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; { modal.classList.remove('opacity-0'); }, 10);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function closeSettingsModal() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const modal = document.getElementById('settings-modal');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modal.classList.add('opacity-0');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; { modal.classList.add('hidden'); }, 200);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function saveSettings() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>webhookUrl = document.getElementById('input-webhook-url').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>localStorage.setItem(NOTION_WEBHOOK_KEY, webhookUrl);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateSyncBadge();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>closeSettingsModal();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function clearSettings() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>webhookUrl = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>localStorage.removeItem(NOTION_WEBHOOK_KEY);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('input-webhook-url').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateSyncBadge();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>closeSettingsModal();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
