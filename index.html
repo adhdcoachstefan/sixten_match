@@ -357,11 +357,11 @@
     </div>
     <div class="modal-body">
       <p style="font-size:13px;color:var(--ink-dim);line-height:1.5;margin-top:0;">
-        Klistra in webhook-adressen från ditt Homey Script här. Varje gång Sixten sparar en match skickas den automatiskt dit, så ditt script kan lägga in den i Notion-databasen.
+        Klistra in webhook-adressen från ditt Homey Flow (den du kopierade från info-ikonen på webhook-kortet — inte länken till scriptet). Varje gång Sixten sparar en match skickas den automatiskt dit, så ditt Flow och script kan lägga in den i Notion-databasen.
       </p>
       <div class="field">
         <label>Homey webhook-adress</label>
-        <input type="text" id="f-webhook" placeholder="https://webhooks.athom.com/webhook/...">
+        <input type="text" id="f-webhook" placeholder="https://webhook.homey.app/ditt-homey-id/sixten_match">
       </div>
       <div class="modal-actions">
         <button class="btn-cancel" onclick="clearWebhook()">Koppla från</button>
@@ -431,11 +431,9 @@ function clearWebhook(){
 async function sendToHomey(match){
   if(!webhookUrl) return;
   try{
-    await fetch(webhookUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(match)
-    });
+    const data = encodeURIComponent(JSON.stringify(match));
+    const sep = webhookUrl.includes('?') ? '&' : '?';
+    await fetch(`${webhookUrl}${sep}tag=${data}`, { method: 'GET' });
   }catch(err){
     console.error('Kunde inte skicka till Homey:', err);
   }
